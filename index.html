@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class 3 English – Live Worksheet: Consonant Blends (st-, sp-, sk-)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito for friendly, highly legible classroom typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fdfbf7;
+      --sky-soft: #eef6ff;
+      --ink-dark: #1e293b;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fdfbf7 35%, #f0f9ff 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Tactile word strip buttons */
+    .word-strip {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .word-strip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -3px rgba(30, 58, 138, 0.15);
+    }
+
+    .word-strip.selected-strip {
+      ring: 4px solid #f59e0b;
+      border-color: #d97706 !important;
+      background-color: #fef3c7 !important;
+      transform: scale(1.06);
+      box-shadow: 0 8px 18px -4px rgba(217, 119, 6, 0.35);
+    }
+
+    .word-strip.dragging {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+
+    /* Pocket drop zones */
+    .pocket-zone {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      min-height: 220px;
+    }
+
+    .pocket-zone.drag-over {
+      transform: scale(1.02);
+      border-style: solid !important;
+      box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.25);
+    }
+
+    .pocket-zone.pocket-ready {
+      cursor: pointer;
+      animation: gentlePulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.08); }
+    }
+
+    /* Feedback states */
+    .is-correct {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+
+    .is-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Pill buttons for Activity 2 & 3 */
+    .blend-pill {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .blend-pill.active-pill {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e40af;
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* Confetti animation for high scores */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8">
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Header Card -->
+    <header class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 font-bold text-sm px-3.5 py-1 rounded-full mb-2">
+            <span>🌙</span>
+            <span>Chapter 10: Night</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+            Class 3 English – Live Worksheet:<br class="hidden sm:inline">
+            <span class="text-blue-700">Consonant Blends (st-, sp-, sk-)</span>
+          </h1>
+        </div>
+
+        <!-- Optional Student Info Inputs -->
+        <div class="flex flex-col sm:flex-row gap-3 bg-sky-50 border border-sky-200 rounded-2xl p-3.5 shrink-0">
+          <label class="flex flex-col text-xs font-extrabold uppercase tracking-wide text-slate-600">
+            Student Name
+            <input type="text" placeholder="Type name..." class="mt-1 px-3 py-2 rounded-xl border-2 border-sky-200 bg-white text-base font-bold text-slate-800 focus:outline-none focus:border-blue-500 w-full sm:w-44">
+          </label>
+          <label class="flex flex-col text-xs font-extrabold uppercase tracking-wide text-slate-600">
+            Date
+            <input type="date" id="worksheet-date" class="mt-1 px-3 py-2 rounded-xl border-2 border-sky-200 bg-white text-base font-bold text-slate-800 focus:outline-none focus:border-blue-500 w-full sm:w-40">
+          </label>
+        </div>
+      </div>
+
+      <!-- Mini Helper Legend -->
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base font-bold text-slate-700">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full border border-amber-300">Tip: Drag a word OR tap a word, then tap a pocket!</span>
+        </div>
+        <div id="top-score-badge" class="hidden bg-emerald-100 text-emerald-900 border-2 border-emerald-400 px-4 py-1 rounded-full font-display text-lg">
+          Score: <span id="top-score-text">0 / 27</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 1: Blend Sorting Pockets (15 words)              -->
+    <!-- ========================================================= -->
+    <section class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-7" id="activity-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="bg-blue-600 text-white w-9 h-9 rounded-xl inline-flex items-center justify-center text-lg shadow-sm">1</span>
+            Activity 1: Blend Sorting Pockets
+          </h2>
+          <p class="text-slate-600 font-semibold text-base sm:text-lg mt-1">
+            Sort all 15 word strips into the correct pocket: <span class="text-blue-700 font-extrabold">st-</span>, <span class="text-emerald-700 font-extrabold">sp-</span>, or <span class="text-purple-700 font-extrabold">sk-</span>. Tap 🔊 to hear the word!
+          </p>
+        </div>
+        <div id="selected-hint" class="hidden bg-amber-100 text-amber-900 border-2 border-amber-400 px-4 py-1.5 rounded-2xl font-bold text-sm sm:text-base">
+          Now tap a pocket for "<span id="selected-word-name"></span>"!
+        </div>
+      </div>
+
+      <!-- Word Bank -->
+      <div class="bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-2xl p-4 mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-extrabold uppercase tracking-wider text-amber-900">Word Bank (<span id="remaining-count">15</span> words left)</span>
+          <button type="button" onclick="returnAllToBank()" class="text-xs sm:text-sm font-bold text-blue-700 hover:underline px-2 py-1 rounded-lg hover:bg-blue-50">
+            Put all back
+          </button>
+        </div>
+        <div id="word-bank" class="flex flex-wrap gap-2.5 sm:gap-3 min-h-[64px] items-center justify-center sm:justify-start"
+             ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'bank')" ondragleave="handleDragLeave(event)">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 3 Colorful Sorting Pockets -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- st- pocket -->
+        <div class="pocket-zone rounded-3xl border-4 border-dashed border-blue-400 bg-blue-50 p-4 flex flex-col"
+             data-pocket="st"
+             onclick="handlePocketClick('st')"
+             ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'st')" ondragleave="handleDragLeave(event)">
+          <div class="bg-blue-600 text-white rounded-2xl py-2.5 px-4 text-center shadow-sm mb-3">
+            <div class="font-display text-3xl font-bold tracking-wide">st-</div>
+            <div class="text-xs font-bold text-blue-100 uppercase tracking-wider">Pocket</div>
+          </div>
+          <div id="pocket-st" class="flex flex-wrap gap-2 content-start flex-1"></div>
+        </div>
+
+        <!-- sp- pocket -->
+        <div class="pocket-zone rounded-3xl border-4 border-dashed border-emerald-400 bg-emerald-50 p-4 flex flex-col"
+             data-pocket="sp"
+             onclick="handlePocketClick('sp')"
+             ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'sp')" ondragleave="handleDragLeave(event)">
+          <div class="bg-emerald-600 text-white rounded-2xl py-2.5 px-4 text-center shadow-sm mb-3">
+            <div class="font-display text-3xl font-bold tracking-wide">sp-</div>
+            <div class="text-xs font-bold text-emerald-100 uppercase tracking-wider">Pocket</div>
+          </div>
+          <div id="pocket-sp" class="flex flex-wrap gap-2 content-start flex-1"></div>
+        </div>
+
+        <!-- sk- pocket -->
+        <div class="pocket-zone rounded-3xl border-4 border-dashed border-purple-400 bg-purple-50 p-4 flex flex-col"
+             data-pocket="sk"
+             onclick="handlePocketClick('sk')"
+             ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'sk')" ondragleave="handleDragLeave(event)">
+          <div class="bg-purple-600 text-white rounded-2xl py-2.5 px-4 text-center shadow-sm mb-3">
+            <div class="font-display text-3xl font-bold tracking-wide">sk-</div>
+            <div class="text-xs font-bold text-purple-100 uppercase tracking-wider">Pocket</div>
+          </div>
+          <div id="pocket-sk" class="flex flex-wrap gap-2 content-start flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 2: Fill in the Missing Blend (6 blanks / 5 sentences) -->
+    <!-- ========================================================= -->
+    <section class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-7" id="activity-2">
+      <div class="mb-5">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="bg-emerald-600 text-white w-9 h-9 rounded-xl inline-flex items-center justify-center text-lg shadow-sm">2</span>
+          Activity 2: Fill in the Missing Blend
+        </h2>
+        <p class="text-slate-600 font-semibold text-base sm:text-lg mt-1">
+          Choose <span class="font-extrabold text-blue-700">st</span>, <span class="font-extrabold text-emerald-700">sp</span>, or <span class="font-extrabold text-purple-700">sk</span> to complete each sentence about the night.
+        </p>
+      </div>
+
+      <div id="sentences-container" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 3: Quick Blend Match (6 emoji cards)             -->
+    <!-- ========================================================= -->
+    <section class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-7" id="activity-3">
+      <div class="mb-5">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="bg-purple-600 text-white w-9 h-9 rounded-xl inline-flex items-center justify-center text-lg shadow-sm">3</span>
+          Activity 3: Quick Blend Match
+        </h2>
+        <p class="text-slate-600 font-semibold text-base sm:text-lg mt-1">
+          Look at the picture clue and tap the starting blend (<span class="font-extrabold text-blue-700">st-</span>, <span class="font-extrabold text-emerald-700">sp-</span>, or <span class="font-extrabold text-purple-700">sk-</span>).
+        </p>
+      </div>
+
+      <div id="match-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- Bottom Controls & Feedback Banner                         -->
+    <!-- ========================================================= -->
+    <section class="bg-white rounded-3xl shadow-lg border-2 border-sky-200 p-5 sm:p-7 text-center">
+      <!-- Feedback Message Box (hidden until checked) -->
+      <div id="feedback-box" class="hidden mb-6 rounded-2xl border-2 p-5 transition-all">
+        <div id="feedback-emoji" class="text-5xl mb-2">🌟</div>
+        <h3 id="feedback-score" class="font-display text-3xl sm:text-4xl font-bold text-slate-900">You got 0 / 27!</h3>
+        <p id="feedback-message" class="text-lg sm:text-xl font-bold text-slate-700 mt-2"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button type="button" onclick="checkAllAnswers()"
+                class="w-full sm:w-auto bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-display text-xl sm:text-2xl font-bold px-9 py-4 rounded-2xl shadow-lg border-b-4 border-emerald-800 active:translate-y-1 transition cursor-pointer">
+          ✅ Check My Answers
+        </button>
+
+        <button type="button" onclick="resetWorksheet()"
+                class="w-full sm:w-auto bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-900 font-display text-xl sm:text-2xl font-bold px-8 py-4 rounded-2xl shadow-md border-b-4 border-amber-700 active:translate-y-1 transition cursor-pointer">
+          🔄 Reset / Try Again
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS
+    // =========================================================================
+    const WORD_LIST = [
+      { word: 'star', blend: 'st' },
+      { word: 'stop', blend: 'st' },
+      { word: 'stay', blend: 'st' },
+      { word: 'step', blend: 'st' },
+      { word: 'street', blend: 'st' },
+      { word: 'spark', blend: 'sp' },
+      { word: 'sparkle', blend: 'sp' },
+      { word: 'speak', blend: 'sp' },
+      { word: 'spot', blend: 'sp' },
+      { word: 'spoon', blend: 'sp' },
+      { word: 'sky', blend: 'sk' },
+      { word: 'skip', blend: 'sk' },
+      { word: 'skies', blend: 'sk' },
+      { word: 'sketch', blend: 'sk' },
+      { word: 'skate', blend: 'sk' }
+    ];
+
+    const SENTENCES = [
+      {
+        id: 's1',
+        parts: [
+          { text: '1. At night, bright ' },
+          { blankId: 'b1', suffix: 'ars', answer: 'st' },
+          { text: ' shine in the dark ' },
+          { blankId: 'b2', suffix: 'y.', answer: 'sk' }
+        ]
+      },
+      {
+        id: 's2',
+        parts: [
+          { text: '2. A firefly can ' },
+          { blankId: 'b3', suffix: 'ark', answer: 'sp' },
+          { text: ' in the evening air.' }
+        ]
+      },
+      {
+        id: 's3',
+        parts: [
+          { text: '3. Please ' },
+          { blankId: 'b4', suffix: 'op', answer: 'st' },
+          { text: ' and listen to the quiet night sounds.' }
+        ]
+      },
+      {
+        id: 's4',
+        parts: [
+          { text: '4. Let us ' },
+          { blankId: 'b5', suffix: 'ip', answer: 'sk' },
+          { text: ' home before it gets too dark.' }
+        ]
+      },
+      {
+        id: 's5',
+        parts: [
+          { text: '5. We ' },
+          { blankId: 'b6', suffix: 'eak', answer: 'sp' },
+          { text: ' softly so everyone can sleep.' }
+        ]
+      }
+    ];
+
+    const QUICK_MATCH_ITEMS = [
+      { id: 'm1', emoji: '⭐', ending: 'ar', fullWord: 'star', answer: 'st' },
+      { id: 'm2', emoji: '🥄', ending: 'oon', fullWord: 'spoon', answer: 'sp' },
+      { id: 'm3', emoji: '🌌', ending: 'y', fullWord: 'sky', answer: 'sk' },
+      { id: 'm4', emoji: '🛑', ending: 'op', fullWord: 'stop', answer: 'st' },
+      { id: 'm5', emoji: '🎨', ending: 'etch', fullWord: 'sketch', answer: 'sk' },
+      { id: 'm6', emoji: '🔄', ending: 'in', fullWord: 'spin', answer: 'sp' }
+    ];
+
+    // State variables
+    let selectedWord = null;
+    let draggedWord = null;
+    let blankAnswers = {}; // { b1: 'st', ... }
+    let matchAnswers = {}; // { m1: 'st', ... }
+    let placements = {};   // { star: 'bank' | 'st' | 'sp' | 'sk' }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default date to today
+      const dateInput = document.getElementById('worksheet-date');
+      if (dateInput) {
+        const today = new Date();
+        dateInput.value = today.toISOString().split('T')[0];
+      }
+
+      initActivity1();
+      initActivity2();
+      initActivity3();
+    });
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Optional pronunciation using Web Speech API
+    function speakWord(word, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(word);
+          utterance.lang = 'en-IN';
+          utterance.rate = 0.85;
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          // Graceful fallback if speech synthesis is blocked
+        }
+      }
+    }
+
+    // =========================================================================
+    // ACTIVITY 1: Blend Sorting Pockets
+    // =========================================================================
+    function initActivity1() {
+      const bank = document.getElementById('word-bank');
+      bank.innerHTML = '';
+      document.getElementById('pocket-st').innerHTML = '';
+      document.getElementById('pocket-sp').innerHTML = '';
+      document.getElementById('pocket-sk').innerHTML = '';
+
+      selectedWord = null;
+      updateSelectedUI();
+
+      const shuffled = shuffleArray(WORD_LIST);
+      shuffled.forEach(item => {
+        placements[item.word] = 'bank';
+        const strip = createWordStrip(item.word);
+        bank.appendChild(strip);
+      });
+      updateRemainingCount();
+    }
+
+    function createWordStrip(word) {
+      const div = document.createElement('div');
+      div.id = `strip-${word}`;
+      div.className = 'word-strip inline-flex items-center gap-2 bg-white border-2 border-slate-300 text-slate-900 rounded-2xl px-3.5 py-2 font-display text-lg sm:text-xl font-bold shadow-sm cursor-pointer';
+      div.draggable = true;
+      div.dataset.word = word;
+
+      const label = document.createElement('span');
+      label.textContent = word;
+
+      const speakerBtn = document.createElement('button');
+      speakerBtn.type = 'button';
+      speakerBtn.className = 'text-base sm:text-lg leading-none hover:scale-110 transition p-1 rounded-full hover:bg-sky-100';
+      speakerBtn.title = `Listen to "${word}"`;
+      speakerBtn.innerHTML = '🔊';
+      speakerBtn.onclick = (e) => speakWord(word, e);
+
+      div.appendChild(label);
+      div.appendChild(speakerBtn);
+
+      // Tap-to-select / move back to bank
+      div.addEventListener('click', (e) => {
+        if (e.target === speakerBtn) return;
+        e.stopPropagation();
+
+        // Clear previous check styling when student edits
+        div.classList.remove('is-correct', 'is-wrong');
+
+        if (selectedWord === word) {
+          selectedWord = null;
+        } else {
+          selectedWord = word;
+        }
+        updateSelectedUI();
+      });
+
+      // Drag events
+      div.addEventListener('dragstart', (e) => {
+        draggedWord = word;
+        div.classList.add('dragging');
+        div.classList.remove('is-correct', 'is-wrong');
+        if (e.dataTransfer) {
+          e.dataTransfer.setData('text/plain', word);
+        }
+      });
+
+      div.addEventListener('dragend', () => {
+        div.classList.remove('dragging');
+        draggedWord = null;
+      });
+
+      return div;
+    }
+
+    function updateSelectedUI() {
+      document.querySelectorAll('.word-strip').forEach(el => {
+        el.classList.toggle('selected-strip', el.dataset.word === selectedWord);
+      });
+
+      const hint = document.getElementById('selected-hint');
+      const nameSpan = document.getElementById('selected-word-name');
+      const pockets = document.querySelectorAll('.pocket-zone');
+
+      if (selectedWord) {
+        nameSpan.textContent = selectedWord;
+        hint.classList.remove('hidden');
+        pockets.forEach(p => p.classList.add('pocket-ready'));
+      } else {
+        hint.classList.add('hidden');
+        pockets.forEach(p => p.classList.remove('pocket-ready'));
+      }
+    }
+
+    function moveWordTo(word, target) {
+      const strip = document.getElementById(`strip-${word}`);
+      if (!strip) return;
+
+      strip.classList.remove('is-correct', 'is-wrong', 'selected-strip');
+      placements[word] = target;
+
+      if (target === 'bank') {
+        document.getElementById('word-bank').appendChild(strip);
+      } else {
+        document.getElementById(`pocket-${target}`).appendChild(strip);
+      }
+
+      selectedWord = null;
+      updateSelectedUI();
+      updateRemainingCount();
+    }
+
+    function handlePocketClick(pocketId) {
+      if (selectedWord) {
+        moveWordTo(selectedWord, pocketId);
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, target) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const word = draggedWord || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+      if (word) {
+        moveWordTo(word, target);
+      }
+    }
+
+    function returnAllToBank() {
+      WORD_LIST.forEach(item => moveWordTo(item.word, 'bank'));
+    }
+
+    function updateRemainingCount() {
+      const remaining = WORD_LIST.filter(item => placements[item.word] === 'bank').length;
+      document.getElementById('remaining-count').textContent = remaining;
+    }
+
+    // =========================================================================
+    // ACTIVITY 2: Fill in the Missing Blend
+    // =========================================================================
+    function initActivity2() {
+      const container = document.getElementById('sentences-container');
+      container.innerHTML = '';
+      blankAnswers = {};
+
+      SENTENCES.forEach(sentence => {
+        const row = document.createElement('div');
+        row.className = 'bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 text-lg sm:text-xl font-bold text-slate-800 leading-relaxed flex flex-wrap items-center gap-y-2';
+
+        sentence.parts.forEach(part => {
+          if (part.text) {
+            const span = document.createElement('span');
+            span.textContent = part.text;
+            span.className = 'whitespace-pre-wrap';
+            row.appendChild(span);
+          } else if (part.blankId) {
+            const wrap = document.createElement('span');
+            wrap.className = 'inline-flex items-center gap-1 mx-1.5 bg-white border-2 border-slate-300 rounded-xl px-1.5 py-1 shadow-sm';
+            wrap.id = `wrap-${part.blankId}`;
+
+            const select = document.createElement('select');
+            select.id = `select-${part.blankId}`;
+            select.className = 'font-display font-bold text-blue-700 bg-transparent text-lg sm:text-xl focus:outline-none cursor-pointer px-1';
+            select.setAttribute('aria-label', `Choose blend before ${part.suffix}`);
+
+            const emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.textContent = '___';
+            select.appendChild(emptyOpt);
+
+            ['st', 'sp', 'sk'].forEach(optVal => {
+              const opt = document.createElement('option');
+              opt.value = optVal;
+              opt.textContent = optVal;
+              select.appendChild(opt);
+            });
+
+            select.addEventListener('change', (e) => {
+              blankAnswers[part.blankId] = e.target.value;
+              wrap.classList.remove('is-correct', 'is-wrong');
+            });
+
+            const suffixSpan = document.createElement('span');
+            suffixSpan.textContent = part.suffix;
+            suffixSpan.className = 'text-slate-900 pr-1';
+
+            wrap.appendChild(select);
+            wrap.appendChild(suffixSpan);
+            row.appendChild(wrap);
+          }
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // ACTIVITY 3: Quick Blend Match
+    // =========================================================================
+    function initActivity3() {
+      const grid = document.getElementById('match-grid');
+      grid.innerHTML = '';
+      matchAnswers = {};
+
+      QUICK_MATCH_ITEMS.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `match-card-${item.id}`;
+        card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center shadow-sm transition';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-center gap-3 mb-3';
+
+        const emoji = document.createElement('span');
+        emoji.className = 'text-5xl';
+        emoji.textContent = item.emoji;
+
+        const wordDisplay = document.createElement('div');
+        wordDisplay.className = 'font-display text-3xl font-bold text-slate-900';
+        wordDisplay.innerHTML = `<span id="match-blank-${item.id}" class="inline-block min-w-[44px] border-b-4 border-slate-400 text-blue-700">__</span>${item.ending}`;
+
+        const speaker = document.createElement('button');
+        speaker.type = 'button';
+        speaker.className = 'text-xl hover:scale-110 transition p-1 rounded-full hover:bg-sky-100';
+        speaker.title = 'Listen to word';
+        speaker.innerHTML = '🔊';
+        speaker.onclick = (e) => speakWord(item.fullWord, e);
+
+        topRow.appendChild(emoji);
+        topRow.appendChild(wordDisplay);
+        topRow.appendChild(speaker);
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'flex items-center justify-center gap-2 w-full';
+
+        ['st', 'sp', 'sk'].forEach(blend => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'blend-pill flex-1 py-2.5 px-3 rounded-xl border-2 border-slate-300 bg-white font-display text-lg font-bold text-slate-800 hover:bg-sky-50 cursor-pointer';
+          btn.textContent = `${blend}-`;
+          btn.dataset.matchId = item.id;
+          btn.dataset.blend = blend;
+
+          btn.addEventListener('click', () => {
+            matchAnswers[item.id] = blend;
+            document.getElementById(`match-blank-${item.id}`).textContent = blend;
+            card.classList.remove('is-correct', 'is-wrong');
+
+            btnRow.querySelectorAll('.blend-pill').forEach(b => b.classList.remove('active-pill'));
+            btn.classList.add('active-pill');
+          });
+
+          btnRow.appendChild(btn);
+        });
+
+        card.appendChild(topRow);
+        card.appendChild(btnRow);
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // CHECK ANSWERS, FEEDBACK & CONFETTI
+    // =========================================================================
+    function checkAllAnswers() {
+      let score = 0;
+      const total = WORD_LIST.length + 6 + QUICK_MATCH_ITEMS.length; // 15 + 6 + 6 = 27
+
+      // 1. Check Activity 1 (15 words)
+      WORD_LIST.forEach(item => {
+        const strip = document.getElementById(`strip-${item.word}`);
+        strip.classList.remove('is-correct', 'is-wrong');
+        if (placements[item.word] === item.blend) {
+          score++;
+          strip.classList.add('is-correct');
+        } else {
+          strip.classList.add('is-wrong');
+        }
+      });
+
+      // 2. Check Activity 2 (6 blanks)
+      SENTENCES.forEach(sentence => {
+        sentence.parts.forEach(part => {
+          if (part.blankId) {
+            const wrap = document.getElementById(`wrap-${part.blankId}`);
+            wrap.classList.remove('is-correct', 'is-wrong');
+            if (blankAnswers[part.blankId] === part.answer) {
+              score++;
+              wrap.classList.add('is-correct');
+            } else {
+              wrap.classList.add('is-wrong');
+            }
+          }
+        });
+      });
+
+      // 3. Check Activity 3 (6 cards)
+      QUICK_MATCH_ITEMS.forEach(item => {
+        const card = document.getElementById(`match-card-${item.id}`);
+        card.classList.remove('is-correct', 'is-wrong');
+        if (matchAnswers[item.id] === item.answer) {
+          score++;
+          card.classList.add('is-correct');
+        } else {
+          card.classList.add('is-wrong');
+        }
+      });
+
+      // Show Feedback
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackEmoji = document.getElementById('feedback-emoji');
+      const feedbackScore = document.getElementById('feedback-score');
+      const feedbackMsg = document.getElementById('feedback-message');
+      const topBadge = document.getElementById('top-score-badge');
+      const topText = document.getElementById('top-score-text');
+
+      topText.textContent = `${score} / ${total}`;
+      topBadge.classList.remove('hidden');
+
+      feedbackScore.textContent = `You got ${score} / ${total}!`;
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-amber-50', 'border-amber-400', 'bg-sky-50', 'border-sky-400');
+
+      const percent = score / total;
+      if (percent === 1) {
+        feedbackEmoji.textContent = '🏆🎉🌟';
+        feedbackMsg.textContent = 'Superstar! You got EVERY single blend right! Amazing job!';
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400');
+        launchConfetti();
+      } else if (percent >= 0.75) {
+        feedbackEmoji.textContent = '🌟🎉';
+        feedbackMsg.textContent = 'Awesome work! Look at the red ones and try fixing them!';
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400');
+        launchConfetti();
+      } else if (percent >= 0.5) {
+        feedbackEmoji.textContent = '😊👍';
+        feedbackMsg.textContent = 'Good effort! Check the red boxes and give it another try!';
+        feedbackBox.classList.add('bg-amber-50', 'border-amber-400');
+      } else {
+        feedbackEmoji.textContent = '💪✨';
+        feedbackMsg.textContent = 'Nice start! Say each word slowly aloud and try again!';
+        feedbackBox.classList.add('bg-sky-50', 'border-sky-400');
+      }
+
+      feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      const colors = ['#2563eb', '#16a34a', '#9333ea', '#f59e0b', '#ec4899', '#06b6d4'];
+
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        piece.style.animationDelay = `${Math.random() * 0.5}s`;
+        container.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    function resetWorksheet() {
+      document.getElementById('feedback-box').classList.add('hidden');
+      document.getElementById('top-score-badge').classList.add('hidden');
+      document.getElementById('confetti-container').innerHTML = '';
+
+      initActivity1();
+      initActivity2();
+      initActivity3();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
